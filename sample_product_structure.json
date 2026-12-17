@@ -1,0 +1,283 @@
+{
+  "metadata": {
+    "currency": "SAR",
+    "default_vat_rate": 15.0,
+    "market": "Jeddah, KSA",
+    "sections": ["construction", "workshop", "sales", "admin_office"]
+  },
+  "products": [
+    {
+      "sku": "CON-CEM-001",
+      "barcode": "6281001000011",
+      "name_en": "Ordinary Portland Cement (50kg Bag)",
+      "name_ar": "أسمنت بورتلاندي عادي (كيس 50 كجم)",
+      "category": "Cement & Concrete",
+      "brand": "Yanbu Cement",
+      "item_type": "raw_material",
+      "unit_of_measure": "bag",
+      "purchase_price": 14.50,
+      "selling_price": 18.00,
+      "tax_rate": 15.00,
+      "tax_category": "S",
+      "is_purchasable": true,
+      "is_sellable": true,
+      "allowed_sections": ["construction", "sales"],
+      "reorder_level": 100,
+      "initial_stock": {
+        "construction": 250,
+        "workshop": 0,
+        "sales": 150
+      },
+      "specifications": {
+        "weight_kg": 50,
+        "standard": "SASO GSO 1914"
+      }
+    },
+    {
+      "sku": "CON-STL-012",
+      "barcode": "6281001000028",
+      "name_en": "Deformed Steel Rebar 12mm (12m Length)",
+      "name_ar": "حديد تسليح مبروم 12 ملم (طول 12 متر)",
+      "category": "Steel & Rebar",
+      "brand": "SABIC Hadeed",
+      "item_type": "raw_material",
+      "unit_of_measure": "ton",
+      "purchase_price": 2650.00,
+      "selling_price": null,
+      "tax_rate": 15.00,
+      "tax_category": "S",
+      "is_purchasable": true,
+      "is_sellable": false,
+      "allowed_sections": ["construction"],
+      "reorder_level": 5,
+      "initial_stock": {
+        "construction": 18,
+        "workshop": 0,
+        "sales": 0
+      },
+      "specifications": {
+        "diameter_mm": 12,
+        "grade": "B500B",
+        "length_m": 12
+      }
+    },
+    {
+      "sku": "CON-BLK-200",
+      "barcode": "6281001000035",
+      "name_en": "Insulated Hollow Concrete Block (20x20x40cm)",
+      "name_ar": "بلوك خرساني مفرغ معزول (20×20×40 سم)",
+      "category": "Masonry",
+      "brand": "Local KSA Precast",
+      "item_type": "raw_material",
+      "unit_of_measure": "piece",
+      "purchase_price": 3.20,
+      "selling_price": 4.25,
+      "tax_rate": 15.00,
+      "tax_category": "S",
+      "is_purchasable": true,
+      "is_sellable": true,
+      "allowed_sections": ["construction", "sales"],
+      "reorder_level": 500,
+      "initial_stock": {
+        "construction": 2000,
+        "workshop": 0,
+        "sales": 600
+      },
+      "specifications": {
+        "dimensions_cm": "20x20x40",
+        "insulated": true
+      }
+    },
+    {
+      "sku": "WRK-ALU-001",
+      "barcode": "6281002000018",
+      "name_en": "Thermal Break Aluminum Profile Bar (6m)",
+      "name_ar": "قطاع ألمنيوم عازل للحرارة (6 متر)",
+      "category": "Aluminum & Glass",
+      "brand": "Alupco",
+      "item_type": "raw_material",
+      "unit_of_measure": "bar",
+      "purchase_price": 145.00,
+      "selling_price": null,
+      "tax_rate": 15.00,
+      "tax_category": "S",
+      "is_purchasable": true,
+      "is_sellable": false,
+      "allowed_sections": ["workshop"],
+      "reorder_level": 30,
+      "initial_stock": {
+        "construction": 0,
+        "workshop": 85,
+        "sales": 0
+      },
+      "specifications": {
+        "length_m": 6,
+        "finish": "Powder Coated Matte Black"
+      }
+    },
+    {
+      "sku": "WRK-STL-040",
+      "barcode": "6281002000025",
+      "name_en": "Mild Steel Square Hollow Tube 40x40x2mm (6m)",
+      "name_ar": "تيوب حديد مربع 40×40×2 ملم (6 متر)",
+      "category": "Metal Fabrication",
+      "brand": "Al-Rajhi Steel",
+      "item_type": "raw_material",
+      "unit_of_measure": "piece",
+      "purchase_price": 68.00,
+      "selling_price": null,
+      "tax_rate": 15.00,
+      "tax_category": "S",
+      "is_purchasable": true,
+      "is_sellable": false,
+      "allowed_sections": ["workshop"],
+      "reorder_level": 25,
+      "initial_stock": {
+        "construction": 0,
+        "workshop": 60,
+        "sales": 0
+      },
+      "specifications": {
+        "thickness_mm": 2.0,
+        "length_m": 6
+      }
+    },
+    {
+      "sku": "WRK-WLD-001",
+      "barcode": "6281002000032",
+      "name_en": "Welding Electrodes E6013 3.2mm (5kg Box)",
+      "name_ar": "أسياخ لحام كهربائي 3.2 ملم (علبة 5 كجم)",
+      "category": "Workshop Consumables",
+      "brand": "ESAB",
+      "item_type": "consumable",
+      "unit_of_measure": "box",
+      "purchase_price": 42.00,
+      "selling_price": 55.00,
+      "tax_rate": 15.00,
+      "tax_category": "S",
+      "is_purchasable": true,
+      "is_sellable": true,
+      "allowed_sections": ["workshop", "sales"],
+      "reorder_level": 10,
+      "initial_stock": {
+        "construction": 0,
+        "workshop": 20,
+        "sales": 12
+      },
+      "specifications": {
+        "diameter_mm": 3.2,
+        "weight_kg": 5
+      }
+    },
+    {
+      "sku": "SLS-PNT-001",
+      "barcode": "6281003000015",
+      "name_en": "Jotun Fenomastic My Home Rich Matt Paint (18L)",
+      "name_ar": "دهان جوتن فينوماستيك مطفي داخلي (18 لتر)",
+      "category": "Paints & Coatings",
+      "brand": "Jotun",
+      "item_type": "trading_item",
+      "unit_of_measure": "bucket",
+      "purchase_price": 240.00,
+      "selling_price": 310.00,
+      "tax_rate": 15.00,
+      "tax_category": "S",
+      "is_purchasable": true,
+      "is_sellable": true,
+      "allowed_sections": ["construction", "sales"],
+      "reorder_level": 15,
+      "initial_stock": {
+        "construction": 10,
+        "workshop": 0,
+        "sales": 40
+      },
+      "specifications": {
+        "volume_liters": 18,
+        "color": "Base White",
+        "application": "Interior"
+      }
+    },
+    {
+      "sku": "SLS-TIL-060",
+      "barcode": "6281003000022",
+      "name_en": "Porcelain Floor Tile Matte Beige 60x60cm",
+      "name_ar": "بلاط بورسلان أرضيات بيج مطفي 60×60 سم",
+      "category": "Tiles & Flooring",
+      "brand": "Saudi Ceramics",
+      "item_type": "trading_item",
+      "unit_of_measure": "sqm",
+      "purchase_price": 38.00,
+      "selling_price": 52.00,
+      "tax_rate": 15.00,
+      "tax_category": "S",
+      "is_purchasable": true,
+      "is_sellable": true,
+      "allowed_sections": ["construction", "sales"],
+      "reorder_level": 100,
+      "initial_stock": {
+        "construction": 120,
+        "workshop": 0,
+        "sales": 350
+      },
+      "specifications": {
+        "dimensions_cm": "60x60",
+        "box_coverage_sqm": 1.44
+      }
+    },
+    {
+      "sku": "FIN-GAT-001",
+      "barcode": "6281004000012",
+      "name_en": "Custom Laser-Cut Steel Villa Gate (3.5m x 2.4m)",
+      "name_ar": "بوابة فيلا حديد قص ليزر مخصصة (3.5×2.4 متر)",
+      "category": "Finished Metalwork",
+      "brand": "In-House Workshop",
+      "item_type": "finished_good",
+      "unit_of_measure": "piece",
+      "purchase_price": 2200.00,
+      "selling_price": 3800.00,
+      "tax_rate": 15.00,
+      "tax_category": "S",
+      "is_purchasable": false,
+      "is_sellable": true,
+      "allowed_sections": ["workshop", "sales"],
+      "reorder_level": 2,
+      "initial_stock": {
+        "construction": 0,
+        "workshop": 2,
+        "sales": 3
+      },
+      "specifications": {
+        "dimensions_m": "3.5x2.4",
+        "coating": "Anti-rust Epoxy + Matte Black"
+      }
+    },
+    {
+      "sku": "CON-PIP-032",
+      "barcode": "6281001000042",
+      "name_en": "PPR Hot/Cold Water Pipe 32mm PN20 (4m)",
+      "name_ar": "ماسورة مياه حراري PPR 32 ملم ضغط 20 (4 متر)",
+      "category": "Plumbing & MEP",
+      "brand": "Al-Koblan Thermopipe",
+      "item_type": "raw_material",
+      "unit_of_measure": "piece",
+      "purchase_price": 19.50,
+      "selling_price": 26.00,
+      "tax_rate": 15.00,
+      "tax_category": "S",
+      "is_purchasable": true,
+      "is_sellable": true,
+      "allowed_sections": ["construction", "sales"],
+      "reorder_level": 40,
+      "initial_stock": {
+        "construction": 90,
+        "workshop": 0,
+        "sales": 75
+      },
+      "specifications": {
+        "diameter_mm": 32,
+        "pressure_rating": "PN20",
+        "length_m": 4
+      }
+    }
+  ]
+}
