@@ -90,8 +90,8 @@ onMounted(async () => {
           <span>
             {{
               localeStore.isRtl
-                ? 'اطلب تزويد مخزون معرض المبيعات عبر أوامر الشراء وتابع اعتمادها واستلامها.'
-                : 'Request stock replenishment POs for the Sales Store (Module E POS invoicing comes next).'
+                ? `إصدار فواتير ضريبية 15% عبر نقطة البيع أو طلب تزويد المخزون (${dashboard.kpis.restock_pending_pos} طلبات معلقة).`
+                : `Issue 15% VAT tax invoices in the POS Builder or request store stock replenishment (${dashboard.kpis.restock_pending_pos} pending Restock POs).`
             }}
           </span>
         </div>

@@ -102,7 +102,8 @@ class PortalDashboardController extends Controller
     {
         $stockItems = Inventory::with('product')
             ->where('section', $invSection)
-            ->get();
+            ->get()
+            ->filter(fn (Inventory $inv) => $inv->product && ((float) $inv->quantity > 0 || in_array('construction', $inv->product->allowed_sections ?? [], true)));
 
         $allowedProducts = Product::where('is_purchasable', true)
             ->get()
@@ -129,7 +130,8 @@ class PortalDashboardController extends Controller
     {
         $stockItems = Inventory::with('product')
             ->where('section', $invSection)
-            ->get();
+            ->get()
+            ->filter(fn (Inventory $inv) => $inv->product && ((float) $inv->quantity > 0 || in_array('workshop', $inv->product->allowed_sections ?? [], true)));
 
         $finishedGoodsCount = Product::where('item_type', 'finished_good')->count();
 
@@ -152,7 +154,8 @@ class PortalDashboardController extends Controller
     {
         $stockItems = Inventory::with('product')
             ->where('section', $invSection)
-            ->get();
+            ->get()
+            ->filter(fn (Inventory $inv) => $inv->product && ((float) $inv->quantity > 0 || in_array('sales', $inv->product->allowed_sections ?? [], true)));
 
         return [
             'section' => 'sales',

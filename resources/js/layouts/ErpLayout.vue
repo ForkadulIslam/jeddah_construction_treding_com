@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   ClipboardList,
   Boxes,
+  Package,
   Receipt,
   ShoppingCart,
   BarChart3,
@@ -54,6 +55,7 @@ const navLinks = computed(() => {
       { label_en: 'Admin Overview', label_ar: 'لوحة الإدارة', to: '/erp/admin', icon: LayoutDashboard },
       { label_en: 'Executive Reports', label_ar: 'التقارير التنفيذية', to: '/erp/admin/reports', icon: BarChart3 },
       { label_en: 'PO Approvals & GRN', label_ar: 'اعتماد المشتريات والاستلام', to: '/erp/admin/purchase-orders', icon: ClipboardList },
+      { label_en: 'Manage Inventory Items', label_ar: 'إدارة أصناف المخزون', to: '/erp/admin/items', icon: Package },
       { label_en: 'All Warehouses', label_ar: 'المخزون الشامل', to: '/erp/admin/inventory', icon: Boxes },
       { label_en: 'Sales & ZATCA Invoices', label_ar: 'فواتير المبيعات والزكاة', to: '/erp/admin/invoices', icon: Receipt },
     ]
@@ -104,14 +106,21 @@ async function handleLogout() {
 
 <template>
   <div class="min-h-screen bg-[#F8F6F2] text-slate-900 flex">
+    <!-- Mobile Sidebar Backdrop -->
+    <div
+      v-if="mobileSidebarOpen"
+      @click="mobileSidebarOpen = false"
+      class="fixed inset-0 z-30 bg-slate-950/60 backdrop-blur-xs lg:hidden"
+    ></div>
+
     <!-- Sidebar -->
     <aside
-      class="fixed inset-y-0 start-0 z-40 w-64 transform bg-[#0F172A] text-white transition-transform duration-200 lg:static lg:translate-x-0 flex flex-col justify-between"
+      class="fixed inset-y-0 start-0 z-40 h-screen w-64 shrink-0 transform bg-[#0F172A] text-white transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 flex flex-col overflow-hidden"
       :class="mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full rtl:translate-x-full lg:rtl:translate-x-0'"
     >
-      <div>
+      <div class="flex-1 min-h-0 flex flex-col overflow-hidden">
         <!-- Brand Header -->
-        <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+        <div class="shrink-0 flex items-center justify-between border-b border-white/10 px-5 py-4">
           <RouterLink to="/" class="flex items-center gap-3">
             <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#C28E3B] text-white font-display font-bold">
               {{ localeStore.t.brand.slice(0, 1) }}
@@ -131,7 +140,7 @@ async function handleLogout() {
         </div>
 
         <!-- Active Section Pill -->
-        <div class="px-4 pt-5">
+        <div class="shrink-0 px-4 pt-5">
           <div class="rounded-xl border border-white/10 bg-white/5 p-3">
             <div class="text-[10px] font-bold uppercase tracking-wider text-[#D4A14B]">
               {{ localeStore.isRtl ? 'القسم النشط' : 'Active Section' }}
@@ -145,7 +154,7 @@ async function handleLogout() {
         </div>
 
         <!-- Navigation -->
-        <nav class="mt-5 space-y-1 px-3">
+        <nav class="mt-5 flex-1 space-y-1 overflow-y-auto px-3 pb-4">
           <RouterLink
             v-for="link in navLinks"
             :key="link.to"
@@ -158,30 +167,14 @@ async function handleLogout() {
                 : 'text-slate-300 hover:bg-white/5 hover:text-white'
             "
           >
-            <component :is="link.icon" class="h-4 w-4" />
+            <component :is="link.icon" class="h-4 w-4 shrink-0" />
             <span>{{ localeStore.pick(link, 'label') }}</span>
           </RouterLink>
         </nav>
-
-        <!-- RBAC Note -->
-        <div class="mx-4 mt-6 rounded-xl border border-dashed border-white/15 p-3 text-[11px] leading-relaxed text-slate-400">
-          <div class="font-semibold text-slate-200">
-            {{ localeStore.isRtl ? 'صلاحيات الدور (RBAC)' : 'Role Permissions Active' }}
-          </div>
-          <div class="mt-1.5 flex flex-wrap gap-1">
-            <span
-              v-for="perm in authStore.permissions"
-              :key="perm"
-              class="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-slate-200"
-            >
-              {{ perm }}
-            </span>
-          </div>
-        </div>
       </div>
 
       <!-- Bottom Actions -->
-      <div class="border-t border-white/10 p-4 space-y-2">
+      <div class="shrink-0 border-t border-white/10 bg-[#0F172A] p-4 space-y-2">
         <RouterLink
           to="/"
           class="flex items-center justify-between rounded-xl border border-white/15 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:bg-white/5"

@@ -10,6 +10,7 @@ import LoginView from '@/views/auth/LoginView.vue'
 import AdminDashboardView from '@/views/admin/AdminDashboardView.vue'
 import AdminPurchaseOrdersView from '@/views/admin/AdminPurchaseOrdersView.vue'
 import AdminInventoryView from '@/views/admin/AdminInventoryView.vue'
+import AdminItemsView from '@/views/admin/AdminItemsView.vue'
 import AdminReportsView from '@/views/admin/AdminReportsView.vue'
 import ConstructionDashboardView from '@/views/construction/ConstructionDashboardView.vue'
 import ConstructionPurchaseOrdersView from '@/views/construction/ConstructionPurchaseOrdersView.vue'
@@ -108,6 +109,17 @@ const routes = [
       requiresAuth: true,
       allowedSections: ['admin_office'],
       title: `Multi-Section Inventory | ${companyShort} ERP`,
+    },
+  },
+  {
+    path: '/erp/admin/items',
+    name: 'erp.admin.items',
+    component: AdminItemsView,
+    meta: {
+      layout: 'erp',
+      requiresAuth: true,
+      allowedSections: ['admin_office'],
+      title: `Manage Inventory Items | ${companyShort} ERP`,
     },
   },
   {
@@ -211,7 +223,7 @@ const routes = [
   },
   {
     path: '/erp/sales/purchase-orders',
-    name: 'erp.sales.pos',
+    name: 'erp.sales.purchase_orders',
     component: SalesPurchaseOrdersView,
     meta: {
       layout: 'erp',

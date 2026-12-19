@@ -41,6 +41,7 @@ const filteredProducts = computed(() => {
     if (!q) return true
     return (
       p.sku.toLowerCase().includes(q) ||
+      (p.barcode || '').toLowerCase().includes(q) ||
       p.name_en.toLowerCase().includes(q) ||
       p.name_ar.toLowerCase().includes(q) ||
       (p.brand || '').toLowerCase().includes(q)

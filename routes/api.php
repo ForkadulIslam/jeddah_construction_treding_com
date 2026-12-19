@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\V1\AdminReportsController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\InventoryController;
 use App\Http\Controllers\Api\V1\PortalDashboardController;
+use App\Http\Controllers\Api\V1\ProductController;
 use App\Http\Controllers\Api\V1\PublicWebsiteController;
 use App\Http\Controllers\Api\V1\PurchaseOrderController;
 use App\Http\Controllers\Api\V1\SalesInvoiceController;
@@ -120,5 +121,12 @@ Route::prefix('v1')->group(function (): void {
         // Module F: Admin Reports Dashboard
         Route::middleware('section:admin_office')
             ->get('/reports/admin', [AdminReportsController::class, 'summary']);
+
+        // Inventory Item Master Catalog CRUD (Admin Office)
+        Route::middleware('section:admin_office')->prefix('products')->group(function (): void {
+            Route::get('/', [ProductController::class, 'index']);
+            Route::post('/', [ProductController::class, 'store']);
+            Route::put('/{product}', [ProductController::class, 'update']);
+        });
     });
 });
