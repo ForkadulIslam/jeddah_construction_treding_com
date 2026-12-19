@@ -8,6 +8,10 @@ import {
   ShieldCheck,
   LayoutDashboard,
   ClipboardList,
+  Boxes,
+  Receipt,
+  ShoppingCart,
+  BarChart3,
   LogOut,
   Languages,
   ExternalLink,
@@ -48,25 +52,33 @@ const navLinks = computed(() => {
   if (sec === 'admin_office') {
     return [
       { label_en: 'Admin Overview', label_ar: 'لوحة الإدارة', to: '/erp/admin', icon: LayoutDashboard },
+      { label_en: 'Executive Reports', label_ar: 'التقارير التنفيذية', to: '/erp/admin/reports', icon: BarChart3 },
       { label_en: 'PO Approvals & GRN', label_ar: 'اعتماد المشتريات والاستلام', to: '/erp/admin/purchase-orders', icon: ClipboardList },
+      { label_en: 'All Warehouses', label_ar: 'المخزون الشامل', to: '/erp/admin/inventory', icon: Boxes },
+      { label_en: 'Sales & ZATCA Invoices', label_ar: 'فواتير المبيعات والزكاة', to: '/erp/admin/invoices', icon: Receipt },
     ]
   }
   if (sec === 'construction') {
     return [
       { label_en: 'Site Dashboard', label_ar: 'لوحة المواقع', to: '/erp/construction', icon: Building2 },
       { label_en: 'Site Purchase Orders', label_ar: 'أوامر شراء المواقع', to: '/erp/construction/purchase-orders', icon: ClipboardList },
+      { label_en: 'Site Stock & Issue', label_ar: 'مخزون وصرف المواقع', to: '/erp/construction/inventory', icon: Boxes },
     ]
   }
   if (sec === 'workshop') {
     return [
       { label_en: 'Workshop Floor', label_ar: 'لوحة الورشة', to: '/erp/workshop', icon: Hammer },
       { label_en: 'Workshop POs', label_ar: 'أوامر شراء الورشة', to: '/erp/workshop/purchase-orders', icon: ClipboardList },
+      { label_en: 'Stock & Transfer', label_ar: 'المخزون والتحويل للمبيعات', to: '/erp/workshop/inventory', icon: Boxes },
     ]
   }
   if (sec === 'sales') {
     return [
       { label_en: 'Sales Desk', label_ar: 'لوحة المبيعات', to: '/erp/sales', icon: Store },
+      { label_en: 'POS & Invoicing', label_ar: 'نقطة البيع والفواتير', to: '/erp/sales/pos', icon: ShoppingCart },
+      { label_en: 'Issued Invoices', label_ar: 'سجل الفواتير', to: '/erp/sales/invoices', icon: Receipt },
       { label_en: 'Restock POs', label_ar: 'أوامر تزويد المخزون', to: '/erp/sales/purchase-orders', icon: ClipboardList },
+      { label_en: 'Store Inventory', label_ar: 'مخزون المعرض', to: '/erp/sales/inventory', icon: Boxes },
     ]
   }
   return []

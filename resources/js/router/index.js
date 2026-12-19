@@ -9,12 +9,19 @@ import ContactView from '@/views/public/ContactView.vue'
 import LoginView from '@/views/auth/LoginView.vue'
 import AdminDashboardView from '@/views/admin/AdminDashboardView.vue'
 import AdminPurchaseOrdersView from '@/views/admin/AdminPurchaseOrdersView.vue'
+import AdminInventoryView from '@/views/admin/AdminInventoryView.vue'
+import AdminReportsView from '@/views/admin/AdminReportsView.vue'
 import ConstructionDashboardView from '@/views/construction/ConstructionDashboardView.vue'
 import ConstructionPurchaseOrdersView from '@/views/construction/ConstructionPurchaseOrdersView.vue'
+import ConstructionInventoryView from '@/views/construction/ConstructionInventoryView.vue'
 import WorkshopDashboardView from '@/views/workshop/WorkshopDashboardView.vue'
 import WorkshopPurchaseOrdersView from '@/views/workshop/WorkshopPurchaseOrdersView.vue'
+import WorkshopInventoryView from '@/views/workshop/WorkshopInventoryView.vue'
 import SalesDashboardView from '@/views/sales/SalesDashboardView.vue'
 import SalesPurchaseOrdersView from '@/views/sales/SalesPurchaseOrdersView.vue'
+import SalesInventoryView from '@/views/sales/SalesInventoryView.vue'
+import SalesPosView from '@/views/sales/SalesPosView.vue'
+import SalesInvoicesView from '@/views/sales/SalesInvoicesView.vue'
 import UnauthorizedView from '@/views/erp/UnauthorizedView.vue'
 
 const companyShort = window.__COMPANY_CONFIG__?.short_en || 'DEMO'
@@ -93,6 +100,39 @@ const routes = [
     },
   },
   {
+    path: '/erp/admin/inventory',
+    name: 'erp.admin.inventory',
+    component: AdminInventoryView,
+    meta: {
+      layout: 'erp',
+      requiresAuth: true,
+      allowedSections: ['admin_office'],
+      title: `Multi-Section Inventory | ${companyShort} ERP`,
+    },
+  },
+  {
+    path: '/erp/admin/invoices',
+    name: 'erp.admin.invoices',
+    component: SalesInvoicesView,
+    meta: {
+      layout: 'erp',
+      requiresAuth: true,
+      allowedSections: ['admin_office'],
+      title: `Sales & ZATCA Invoices | ${companyShort} ERP`,
+    },
+  },
+  {
+    path: '/erp/admin/reports',
+    name: 'erp.admin.reports',
+    component: AdminReportsView,
+    meta: {
+      layout: 'erp',
+      requiresAuth: true,
+      allowedSections: ['admin_office'],
+      title: `Admin Reports | ${companyShort} ERP`,
+    },
+  },
+  {
     path: '/erp/construction',
     name: 'erp.construction',
     component: ConstructionDashboardView,
@@ -112,6 +152,17 @@ const routes = [
       requiresAuth: true,
       allowedSections: ['construction'],
       title: `Site Purchase Orders | ${companyShort} ERP`,
+    },
+  },
+  {
+    path: '/erp/construction/inventory',
+    name: 'erp.construction.inventory',
+    component: ConstructionInventoryView,
+    meta: {
+      layout: 'erp',
+      requiresAuth: true,
+      allowedSections: ['construction'],
+      title: `Site Inventory & Usage | ${companyShort} ERP`,
     },
   },
   {
@@ -137,6 +188,17 @@ const routes = [
     },
   },
   {
+    path: '/erp/workshop/inventory',
+    name: 'erp.workshop.inventory',
+    component: WorkshopInventoryView,
+    meta: {
+      layout: 'erp',
+      requiresAuth: true,
+      allowedSections: ['workshop'],
+      title: `Workshop Inventory & Transfer | ${companyShort} ERP`,
+    },
+  },
+  {
     path: '/erp/sales',
     name: 'erp.sales',
     component: SalesDashboardView,
@@ -156,6 +218,39 @@ const routes = [
       requiresAuth: true,
       allowedSections: ['sales'],
       title: `Restock Purchase Orders | ${companyShort} ERP`,
+    },
+  },
+  {
+    path: '/erp/sales/inventory',
+    name: 'erp.sales.inventory',
+    component: SalesInventoryView,
+    meta: {
+      layout: 'erp',
+      requiresAuth: true,
+      allowedSections: ['sales'],
+      title: `Sales Store Inventory | ${companyShort} ERP`,
+    },
+  },
+  {
+    path: '/erp/sales/pos',
+    name: 'erp.sales.pos',
+    component: SalesPosView,
+    meta: {
+      layout: 'erp',
+      requiresAuth: true,
+      allowedSections: ['sales'],
+      title: `POS & Tax Invoice Builder | ${companyShort} ERP`,
+    },
+  },
+  {
+    path: '/erp/sales/invoices',
+    name: 'erp.sales.invoices',
+    component: SalesInvoicesView,
+    meta: {
+      layout: 'erp',
+      requiresAuth: true,
+      allowedSections: ['sales'],
+      title: `Issued Invoices | ${companyShort} ERP`,
     },
   },
   {

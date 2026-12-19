@@ -1,9 +1,12 @@
 <?php
 
+use App\Http\Controllers\Api\V1\AdminReportsController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\InventoryController;
 use App\Http\Controllers\Api\V1\PortalDashboardController;
 use App\Http\Controllers\Api\V1\PublicWebsiteController;
 use App\Http\Controllers\Api\V1\PurchaseOrderController;
+use App\Http\Controllers\Api\V1\SalesInvoiceController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function (): void {
@@ -84,5 +87,38 @@ Route::prefix('v1')->group(function (): void {
                 Route::post('/{purchaseOrder}/receive', [PurchaseOrderController::class, 'receive']);
             });
         });
+
+        // Module D: Inventory & Consumption
+        Route::prefix('inventory')->group(function (): void {
+            Route::get('/', [InventoryController::class, 'index']);
+            Route::get('/movements', [InventoryController::class, 'movements']);
+
+            Route::middleware('section:construction,workshop')
+                ->post('/consume', [InventoryController::class, 'consume']);
+
+            Route::middleware('section:workshop')
+                ->post('/workshop-transfer', [InventoryController::class, 'workshopTransfer']);
+
+            Route::middleware('section:admin_office')
+                ->post('/adjust', [InventoryController::class, 'adjust']);
+        });
+
+        // Module E: Sales & Invoicing (15% VAT + ZATCA Interface)
+        Route::prefix('sales')->group(function (): void {
+            Route::middleware('section:sales')->group(function (): void {
+                Route::get('/catalog', [SalesInvoiceController::class, 'catalog']);
+                Route::post('/invoices', [SalesInvoiceController::class, 'store']);
+            });
+
+            Route::middleware('section:sales,admin_office')->group(function (): void {
+                Route::get('/invoices', [SalesInvoiceController::class, 'index']);
+                Route::get('/invoices/{salesInvoice}', [SalesInvoiceController::class, 'show']);
+                Route::post('/invoices/{salesInvoice}/reverify-zatca', [SalesInvoiceController::class, 'reverifyZatca']);
+            });
+        });
+
+        // Module F: Admin Reports Dashboard
+        Route::middleware('section:admin_office')
+            ->get('/reports/admin', [AdminReportsController::class, 'summary']);
     });
 });

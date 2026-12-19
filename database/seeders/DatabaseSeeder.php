@@ -2,10 +2,12 @@
 
 namespace Database\Seeders;
 
+use App\Contracts\ZatcaProcessorInterface;
 use App\Models\Inventory;
 use App\Models\Product;
 use App\Models\Project;
 use App\Models\PurchaseOrder;
+use App\Models\SalesInvoice;
 use App\Models\StockMovement;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -366,6 +368,101 @@ class DatabaseSeeder extends Seeder
                     'unit_price' => $cement->purchase_price,
                     'total_price' => $po4Total,
                 ]);
+            }
+        }
+
+        // Seed central main_warehouse reserve stock
+        $mainReserve = [
+            'CON-CEM-001' => 300,
+            'CON-STL-012' => 12,
+            'SLS-TIL-060' => 220,
+        ];
+        foreach ($mainReserve as $sku => $qty) {
+            $prod = Product::where('sku', $sku)->first();
+            if ($prod) {
+                $inv = Inventory::firstOrCreate(
+                    ['product_id' => $prod->id, 'section' => 'main_warehouse'],
+                    ['quantity' => $qty]
+                );
+                if (StockMovement::where('product_id', $prod->id)->where('section', 'main_warehouse')->count() === 0) {
+                    StockMovement::create([
+                        'product_id' => $prod->id,
+                        'section' => 'main_warehouse',
+                        'type' => 'in',
+                        'quantity' => $qty,
+                        'reference_type' => 'initial_seed',
+                        'reference_id' => $inv->id,
+                        'notes' => 'Main warehouse strategic reserve stock',
+                        'created_by' => $admin->id,
+                    ]);
+                }
+            }
+        }
+
+        // Seed 2 realistic sales invoices (Simplified B2C & Standard B2B)
+        if (SalesInvoice::count() === 0) {
+            $zatca = app(ZatcaProcessorInterface::class);
+            $paint = Product::where('sku', 'SLS-PNT-001')->first();
+            $tile = Product::where('sku', 'SLS-TIL-060')->first();
+            $gate = Product::where('sku', 'FIN-GAT-001')->first();
+
+            if ($paint && $tile) {
+                $net1 = round((4 * (float) $paint->selling_price) + (25 * (float) $tile->selling_price), 2);
+                $vat1 = round($net1 * 0.15, 2);
+                $inv1 = SalesInvoice::create([
+                    'invoice_number' => 'INV-2026-0001',
+                    'customer_name' => 'Walk-in Homeowner (Al-Rawdah)',
+                    'customer_vat_number' => null,
+                    'invoice_type' => 'simplified_b2c',
+                    'subtotal' => $net1,
+                    'vat_amount' => $vat1,
+                    'total_amount' => round($net1 + $vat1, 2),
+                    'zatca_status' => 'pending_integration',
+                    'tax_category' => 'S',
+                    'created_by' => $salesUser->id,
+                ]);
+                $inv1->items()->createMany([
+                    [
+                        'product_id' => $paint->id,
+                        'quantity' => 4,
+                        'unit_price' => $paint->selling_price,
+                        'vat_amount' => round(4 * (float) $paint->selling_price * 0.15, 2),
+                        'line_total' => round(4 * (float) $paint->selling_price * 1.15, 2),
+                    ],
+                    [
+                        'product_id' => $tile->id,
+                        'quantity' => 25,
+                        'unit_price' => $tile->selling_price,
+                        'vat_amount' => round(25 * (float) $tile->selling_price * 0.15, 2),
+                        'line_total' => round(25 * (float) $tile->selling_price * 1.15, 2),
+                    ],
+                ]);
+                $inv1->update($zatca->verifyInvoice($inv1));
+            }
+
+            if ($gate) {
+                $net2 = round(1 * (float) $gate->selling_price, 2);
+                $vat2 = round($net2 * 0.15, 2);
+                $inv2 = SalesInvoice::create([
+                    'invoice_number' => 'INV-2026-0002',
+                    'customer_name' => 'Al-Hijaz Urban Contracting LLC',
+                    'customer_vat_number' => '310987654300003',
+                    'invoice_type' => 'standard_b2b',
+                    'subtotal' => $net2,
+                    'vat_amount' => $vat2,
+                    'total_amount' => round($net2 + $vat2, 2),
+                    'zatca_status' => 'pending_integration',
+                    'tax_category' => 'S',
+                    'created_by' => $salesUser->id,
+                ]);
+                $inv2->items()->create([
+                    'product_id' => $gate->id,
+                    'quantity' => 1,
+                    'unit_price' => $gate->selling_price,
+                    'vat_amount' => $vat2,
+                    'line_total' => round($net2 + $vat2, 2),
+                ]);
+                $inv2->update($zatca->verifyInvoice($inv2));
             }
         }
     }

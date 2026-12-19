@@ -37,6 +37,12 @@ onMounted(async () => {
       </div>
       <div v-if="rbacProbe" class="flex flex-wrap items-center gap-3">
         <RouterLink
+          to="/erp/admin/reports"
+          class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-slate-800"
+        >
+          <span>{{ localeStore.isRtl ? 'التقارير التنفيذية' : 'Executive Reports' }}</span>
+        </RouterLink>
+        <RouterLink
           to="/erp/admin/purchase-orders"
           class="inline-flex items-center gap-2 rounded-xl bg-[#C28E3B] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#A5752A]"
         >

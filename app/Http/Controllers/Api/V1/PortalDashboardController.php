@@ -48,9 +48,26 @@ class PortalDashboardController extends Controller
      */
     private function adminSummary(): array
     {
+        $warehouseToRole = [
+            'construction_site' => 'construction',
+            'workshop' => 'workshop',
+            'sales_store' => 'sales',
+        ];
+
         $lowStockCount = Inventory::with('product')
             ->get()
-            ->filter(fn (Inventory $inv) => $inv->product && (float) $inv->quantity <= (float) $inv->product->reorder_level)
+            ->filter(function (Inventory $inv) use ($warehouseToRole): bool {
+                $product = $inv->product;
+                if (! $product) {
+                    return false;
+                }
+                $roleKey = $warehouseToRole[$inv->section] ?? null;
+                $isRelevant = (float) $inv->quantity > 0
+                    || $inv->section === 'main_warehouse'
+                    || ($roleKey !== null && in_array($roleKey, $product->allowed_sections ?? [], true));
+
+                return $isRelevant && (float) $inv->quantity <= (float) $product->reorder_level;
+            })
             ->count();
 
         $totalInventoryValue = Inventory::with('product')

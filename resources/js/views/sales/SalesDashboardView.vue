@@ -95,12 +95,20 @@ onMounted(async () => {
             }}
           </span>
         </div>
-        <RouterLink
-          to="/erp/sales/purchase-orders"
-          class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white transition hover:bg-[#C28E3B]"
-        >
-          {{ localeStore.isRtl ? 'أوامر تزويد المخزون' : 'Manage Restock POs' }}
-        </RouterLink>
+        <div class="flex flex-wrap gap-2">
+          <RouterLink
+            to="/erp/sales/pos"
+            class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-700"
+          >
+            {{ localeStore.isRtl ? 'فتح نقطة البيع (POS)' : 'Open POS Builder' }}
+          </RouterLink>
+          <RouterLink
+            to="/erp/sales/purchase-orders"
+            class="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white transition hover:bg-[#C28E3B]"
+          >
+            {{ localeStore.isRtl ? 'أوامر تزويد المخزون' : 'Manage Restock POs' }}
+          </RouterLink>
+        </div>
       </div>
     </template>
   </div>
