@@ -16,4 +16,5 @@ return [
     'cr_number' => env('COMPANY_CR_NUMBER', '4030482910'),
     'currency' => 'SAR',
     'vat_rate' => 15.0,
+    'demo_mode' => (bool) env('APP_DEMO_MODE', true),
 ];

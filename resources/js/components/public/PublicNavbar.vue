@@ -4,10 +4,12 @@ import { useRoute } from 'vue-router'
 import { Languages, Menu, X, ArrowUpRight, ShieldCheck } from 'lucide-vue-next'
 import { useLocaleStore } from '@/stores/locale'
 import { usePublicCatalogStore } from '@/stores/publicCatalog'
+import { useAuthStore } from '@/stores/auth'
 
 const route = useRoute()
 const localeStore = useLocaleStore()
 const catalogStore = usePublicCatalogStore()
+const authStore = useAuthStore()
 const mobileOpen = ref(false)
 
 const navItems = [
@@ -77,11 +79,11 @@ function isActive(path) {
         </button>
 
         <RouterLink
-          to="/portal"
+          :to="authStore.isAuthenticated ? authStore.dashboardRouteFor() : '/login'"
           class="inline-flex items-center gap-1.5 rounded-lg border border-slate-900/15 px-3 py-2 text-xs font-semibold text-slate-800 transition hover:bg-slate-900/5"
         >
           <ShieldCheck class="h-3.5 w-3.5 text-emerald-700" />
-          <span>{{ localeStore.t.nav.portal }}</span>
+          <span>{{ authStore.isAuthenticated ? authStore.user.name.split(' ')[0] : localeStore.t.nav.portal }}</span>
         </RouterLink>
 
         <button

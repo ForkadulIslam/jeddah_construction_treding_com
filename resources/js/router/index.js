@@ -1,11 +1,21 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { useAuthStore } from '@/stores/auth'
 
 import HomeView from '@/views/public/HomeView.vue'
 import ServicesView from '@/views/public/ServicesView.vue'
 import ProjectsView from '@/views/public/ProjectsView.vue'
 import CatalogView from '@/views/public/CatalogView.vue'
 import ContactView from '@/views/public/ContactView.vue'
-import PortalPreviewView from '@/views/public/PortalPreviewView.vue'
+import LoginView from '@/views/auth/LoginView.vue'
+import AdminDashboardView from '@/views/admin/AdminDashboardView.vue'
+import AdminPurchaseOrdersView from '@/views/admin/AdminPurchaseOrdersView.vue'
+import ConstructionDashboardView from '@/views/construction/ConstructionDashboardView.vue'
+import ConstructionPurchaseOrdersView from '@/views/construction/ConstructionPurchaseOrdersView.vue'
+import WorkshopDashboardView from '@/views/workshop/WorkshopDashboardView.vue'
+import WorkshopPurchaseOrdersView from '@/views/workshop/WorkshopPurchaseOrdersView.vue'
+import SalesDashboardView from '@/views/sales/SalesDashboardView.vue'
+import SalesPurchaseOrdersView from '@/views/sales/SalesPurchaseOrdersView.vue'
+import UnauthorizedView from '@/views/erp/UnauthorizedView.vue'
 
 const companyShort = window.__COMPANY_CONFIG__?.short_en || 'DEMO'
 
@@ -14,37 +24,149 @@ const routes = [
     path: '/',
     name: 'home',
     component: HomeView,
-    meta: { title: `${companyShort} Construction & Trading | Jeddah` },
+    meta: { layout: 'public', title: `${companyShort} Construction & Trading | Jeddah` },
   },
   {
     path: '/services',
     name: 'services',
     component: ServicesView,
-    meta: { title: `Services | ${companyShort} Construction & Trading` },
+    meta: { layout: 'public', title: `Services | ${companyShort} Construction & Trading` },
   },
   {
     path: '/projects',
     name: 'projects',
     component: ProjectsView,
-    meta: { title: `Projects Showcase | ${companyShort} Construction & Trading` },
+    meta: { layout: 'public', title: `Projects Showcase | ${companyShort} Construction & Trading` },
   },
   {
     path: '/catalog',
     name: 'catalog',
     component: CatalogView,
-    meta: { title: `Material Catalog | ${companyShort} Construction & Trading` },
+    meta: { layout: 'public', title: `Material Catalog | ${companyShort} Construction & Trading` },
   },
   {
     path: '/contact',
     name: 'contact',
     component: ContactView,
-    meta: { title: `Contact Us | ${companyShort} Construction & Trading` },
+    meta: { layout: 'public', title: `Contact Us | ${companyShort} Construction & Trading` },
   },
   {
     path: '/portal',
-    name: 'portal',
-    component: PortalPreviewView,
-    meta: { title: `Operations ERP Portal | ${companyShort}` },
+    redirect: () => {
+      const authStore = useAuthStore()
+      return authStore.isAuthenticated ? authStore.dashboardRouteFor() : '/login'
+    },
+  },
+  {
+    path: '/login',
+    name: 'login',
+    component: LoginView,
+    meta: { layout: 'auth', guestOnly: true, title: `Staff Portal Login | ${companyShort}` },
+  },
+  {
+    path: '/erp',
+    redirect: () => {
+      const authStore = useAuthStore()
+      return authStore.isAuthenticated ? authStore.dashboardRouteFor() : '/login'
+    },
+  },
+  {
+    path: '/erp/admin',
+    name: 'erp.admin',
+    component: AdminDashboardView,
+    meta: {
+      layout: 'erp',
+      requiresAuth: true,
+      allowedSections: ['admin_office'],
+      title: `Admin Office | ${companyShort} ERP`,
+    },
+  },
+  {
+    path: '/erp/admin/purchase-orders',
+    name: 'erp.admin.pos',
+    component: AdminPurchaseOrdersView,
+    meta: {
+      layout: 'erp',
+      requiresAuth: true,
+      allowedSections: ['admin_office'],
+      title: `PO Approval Queue | ${companyShort} ERP`,
+    },
+  },
+  {
+    path: '/erp/construction',
+    name: 'erp.construction',
+    component: ConstructionDashboardView,
+    meta: {
+      layout: 'erp',
+      requiresAuth: true,
+      allowedSections: ['construction'],
+      title: `Construction Section | ${companyShort} ERP`,
+    },
+  },
+  {
+    path: '/erp/construction/purchase-orders',
+    name: 'erp.construction.pos',
+    component: ConstructionPurchaseOrdersView,
+    meta: {
+      layout: 'erp',
+      requiresAuth: true,
+      allowedSections: ['construction'],
+      title: `Site Purchase Orders | ${companyShort} ERP`,
+    },
+  },
+  {
+    path: '/erp/workshop',
+    name: 'erp.workshop',
+    component: WorkshopDashboardView,
+    meta: {
+      layout: 'erp',
+      requiresAuth: true,
+      allowedSections: ['workshop'],
+      title: `Workshop Section | ${companyShort} ERP`,
+    },
+  },
+  {
+    path: '/erp/workshop/purchase-orders',
+    name: 'erp.workshop.pos',
+    component: WorkshopPurchaseOrdersView,
+    meta: {
+      layout: 'erp',
+      requiresAuth: true,
+      allowedSections: ['workshop'],
+      title: `Workshop Purchase Orders | ${companyShort} ERP`,
+    },
+  },
+  {
+    path: '/erp/sales',
+    name: 'erp.sales',
+    component: SalesDashboardView,
+    meta: {
+      layout: 'erp',
+      requiresAuth: true,
+      allowedSections: ['sales'],
+      title: `Sales & POS | ${companyShort} ERP`,
+    },
+  },
+  {
+    path: '/erp/sales/purchase-orders',
+    name: 'erp.sales.pos',
+    component: SalesPurchaseOrdersView,
+    meta: {
+      layout: 'erp',
+      requiresAuth: true,
+      allowedSections: ['sales'],
+      title: `Restock Purchase Orders | ${companyShort} ERP`,
+    },
+  },
+  {
+    path: '/erp/unauthorized',
+    name: 'erp.unauthorized',
+    component: UnauthorizedView,
+    meta: {
+      layout: 'erp',
+      requiresAuth: true,
+      title: `Access Restricted | ${companyShort} ERP`,
+    },
   },
 ]
 
@@ -55,6 +177,24 @@ const router = createRouter({
     if (savedPosition) return savedPosition
     return { top: 0, behavior: 'smooth' }
   },
+})
+
+router.beforeEach((to) => {
+  const authStore = useAuthStore()
+
+  if (to.meta?.requiresAuth && !authStore.isAuthenticated) {
+    return { path: '/login', query: { redirect: to.fullPath } }
+  }
+
+  if (to.meta?.guestOnly && authStore.isAuthenticated) {
+    return authStore.dashboardRouteFor()
+  }
+
+  if (to.meta?.allowedSections?.length && !authStore.hasSection(to.meta.allowedSections)) {
+    return { path: '/erp/unauthorized', query: { attempted: to.fullPath } }
+  }
+
+  return true
 })
 
 router.afterEach((to) => {

@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Inventory;
 use App\Models\Product;
 use App\Models\Project;
+use App\Models\PurchaseOrder;
 use App\Models\StockMovement;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -26,7 +27,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        User::updateOrCreate(
+        $constructionUser = User::updateOrCreate(
             ['email' => 'construction@demo.sa'],
             [
                 'name' => 'Eng. Khalid Al-Harbi',
@@ -38,7 +39,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        User::updateOrCreate(
+        $workshopUser = User::updateOrCreate(
             ['email' => 'workshop@demo.sa'],
             [
                 'name' => 'Faisal Al-Zahrani',
@@ -50,7 +51,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        User::updateOrCreate(
+        $salesUser = User::updateOrCreate(
             ['email' => 'sales@demo.sa'],
             [
                 'name' => 'Nasser Al-Otaibi',
@@ -171,7 +172,7 @@ class DatabaseSeeder extends Seeder
             Project::updateOrCreate(['slug' => $projectData['slug']], $projectData);
         }
 
-        $sampleJsonPath = base_path('../sample_product_structure.json');
+        $sampleJsonPath = base_path('sample_product_structure.json');
         $json = json_decode(file_get_contents($sampleJsonPath), true, 512, JSON_THROW_ON_ERROR);
 
         $imageMap = [
@@ -240,6 +241,131 @@ class DatabaseSeeder extends Seeder
                         'created_by' => $admin->id,
                     ]);
                 }
+            }
+        }
+
+        if (PurchaseOrder::count() === 0) {
+            $obhurProject = Project::where('slug', 'obhur-coastal-plaza')->first();
+            $rawdahProject = Project::where('slug', 'al-rawdah-executive-villas')->first();
+
+            $cement = Product::where('sku', 'CON-CEM-001')->first();
+            $rebar = Product::where('sku', 'CON-STL-012')->first();
+            $aluProfile = Product::where('sku', 'WRK-ALU-001')->first();
+            $steelTube = Product::where('sku', 'WRK-STL-040')->first();
+            $paint = Product::where('sku', 'SLS-PNT-001')->first();
+            $tile = Product::where('sku', 'SLS-TIL-060')->first();
+
+            if ($obhurProject && $cement && $rebar) {
+                $po1Total = (120 * (float) $cement->purchase_price) + (4 * (float) $rebar->purchase_price);
+                $po1 = PurchaseOrder::create([
+                    'po_number' => 'PO-2026-0001',
+                    'section' => 'construction',
+                    'project_id' => $obhurProject->id,
+                    'supplier_name' => 'Red Sea Building Supply Co.',
+                    'status' => 'pending_approval',
+                    'total_amount' => $po1Total,
+                    'notes' => 'Phase 2 structural concrete & rebar delivery for Obhur Plaza.',
+                    'created_by' => $constructionUser->id,
+                ]);
+                $po1->items()->createMany([
+                    [
+                        'product_id' => $cement->id,
+                        'quantity' => 120,
+                        'unit_price' => $cement->purchase_price,
+                        'total_price' => 120 * (float) $cement->purchase_price,
+                    ],
+                    [
+                        'product_id' => $rebar->id,
+                        'quantity' => 4,
+                        'unit_price' => $rebar->purchase_price,
+                        'total_price' => 4 * (float) $rebar->purchase_price,
+                    ],
+                ]);
+            }
+
+            if ($aluProfile && $steelTube) {
+                $po2Total = (25 * (float) $aluProfile->purchase_price) + (30 * (float) $steelTube->purchase_price);
+                $po2 = PurchaseOrder::create([
+                    'po_number' => 'PO-2026-0002',
+                    'section' => 'workshop',
+                    'job_reference' => 'JOB-2026-014 (Al-Rawdah Villa Gates & Windows)',
+                    'supplier_name' => 'Jeddah Metal & Extrusions Trading',
+                    'status' => 'approved',
+                    'total_amount' => $po2Total,
+                    'notes' => 'Thermal-break aluminum & square hollow tubes for gate fabrication.',
+                    'admin_remarks' => 'Approved by Finance. Proceed with supplier dispatch to Al-Khamrah workshop.',
+                    'created_by' => $workshopUser->id,
+                    'reviewed_by' => $admin->id,
+                    'reviewed_at' => now()->subHours(5),
+                ]);
+                $po2->items()->createMany([
+                    [
+                        'product_id' => $aluProfile->id,
+                        'quantity' => 25,
+                        'unit_price' => $aluProfile->purchase_price,
+                        'total_price' => 25 * (float) $aluProfile->purchase_price,
+                    ],
+                    [
+                        'product_id' => $steelTube->id,
+                        'quantity' => 30,
+                        'unit_price' => $steelTube->purchase_price,
+                        'total_price' => 30 * (float) $steelTube->purchase_price,
+                    ],
+                ]);
+            }
+
+            if ($paint && $tile) {
+                $po3Total = (20 * (float) $paint->purchase_price) + (80 * (float) $tile->purchase_price);
+                $po3 = PurchaseOrder::create([
+                    'po_number' => 'PO-2026-0003',
+                    'section' => 'sales',
+                    'job_reference' => 'restock',
+                    'supplier_name' => 'Western Region Finishes Distributors',
+                    'status' => 'received',
+                    'total_amount' => $po3Total,
+                    'notes' => 'Monthly showroom restock for Jotun matte paint and porcelain tiles.',
+                    'admin_remarks' => 'Approved for Q4 showroom inventory buffer.',
+                    'created_by' => $salesUser->id,
+                    'reviewed_by' => $admin->id,
+                    'reviewed_at' => now()->subDays(2),
+                ]);
+                $po3->items()->createMany([
+                    [
+                        'product_id' => $paint->id,
+                        'quantity' => 20,
+                        'unit_price' => $paint->purchase_price,
+                        'total_price' => 20 * (float) $paint->purchase_price,
+                    ],
+                    [
+                        'product_id' => $tile->id,
+                        'quantity' => 80,
+                        'unit_price' => $tile->purchase_price,
+                        'total_price' => 80 * (float) $tile->purchase_price,
+                    ],
+                ]);
+            }
+
+            if ($rawdahProject && $cement) {
+                $po4Total = 400 * (float) $cement->purchase_price;
+                $po4 = PurchaseOrder::create([
+                    'po_number' => 'PO-2026-0004',
+                    'section' => 'construction',
+                    'project_id' => $rawdahProject->id,
+                    'supplier_name' => 'Al-Madinah Bulk Cement Logistics',
+                    'status' => 'cancelled',
+                    'total_amount' => $po4Total,
+                    'notes' => 'Duplicate cement order requested before site slab inspection.',
+                    'admin_remarks' => 'Rejected: Al-Rawdah site already has 250 bags on hand; resubmit after slab pour schedule.',
+                    'created_by' => $constructionUser->id,
+                    'reviewed_by' => $admin->id,
+                    'reviewed_at' => now()->subDay(),
+                ]);
+                $po4->items()->create([
+                    'product_id' => $cement->id,
+                    'quantity' => 400,
+                    'unit_price' => $cement->purchase_price,
+                    'total_price' => $po4Total,
+                ]);
             }
         }
     }

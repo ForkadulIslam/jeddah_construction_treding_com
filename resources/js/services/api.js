@@ -17,4 +17,23 @@ api.interceptors.request.use((config) => {
   return config
 })
 
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error.response?.status
+    const requestUrl = error.config?.url || ''
+    const isAuthEndpoint = requestUrl.includes('/auth/login') || requestUrl.includes('/auth/demo-login')
+
+    if (status === 401 && !isAuthEndpoint) {
+      localStorage.removeItem('demo_erp_token')
+      localStorage.removeItem('demo_erp_user')
+      if (window.location.pathname.startsWith('/erp')) {
+        window.location.href = '/login'
+      }
+    }
+
+    return Promise.reject(error)
+  },
+)
+
 export default api
